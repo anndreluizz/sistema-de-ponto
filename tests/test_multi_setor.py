@@ -65,6 +65,15 @@ def test_chefe_abre_ficha_e_espelho_do_proprio_setor(cliente, dois_setores):
         assert cliente.get(caminho.format(id=dois_setores["ana"])).status_code == 200, caminho
 
 
+def test_espelho_pdf_funciona_em_dezembro_e_janeiro(cliente, dois_setores):
+    """Regressão: NOMES_MESES é lista (base 0) e o espelho indexava com o mês (base 1),
+    quebrando em dezembro e mostrando o mês errado nos outros."""
+    _login(cliente, "chefe", SENHA)
+    for mes in ("2026-12", "2026-01"):
+        resposta = cliente.get(f"/admin/funcionarios/{dois_setores['ana']}/espelho.pdf?mes={mes}")
+        assert resposta.status_code == 200, mes
+
+
 def test_admin_ve_todos_e_presenca_por_setor(cliente, dois_setores):
     _criar_usuario("admin2", SENHA, "administrador")
     _login(cliente, "admin2", SENHA)
