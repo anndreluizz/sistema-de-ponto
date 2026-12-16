@@ -714,7 +714,7 @@ def espelho_ponto_pdf(funcionario_id):
             abort(404)
         colunas, linhas_tabela = _colunas_linhas_historico(linhas, incluir_dia_semana=True)
         cabecalho = exportadores.obter_dados_cabecalho(conn)
-        mes_rotulo = f"{NOMES_MESES[mes]}/{ano}"
+        mes_rotulo = f"{NOMES_MESES[mes - 1].capitalize()}/{ano}"
         codigo_verificacao = gerar_codigo_verificacao_espelho(
             funcionario_id,
             funcionario["matricula"],

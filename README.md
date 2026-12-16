@@ -99,7 +99,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-São 72 testes: rotas, login, CSRF, perfis de acesso, exportações e os cálculos de atraso, falta, feriado e horas trabalhadas.
+São 120 testes: rotas, login, CSRF, perfis de acesso, exportações e os cálculos de atraso, falta, feriado e horas trabalhadas.
 
 ## Autor
 
